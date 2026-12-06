@@ -1,0 +1,316 @@
+
+@model Harmic.Models.TbProduct
+
+@{
+    ViewData["Title"] = "Edit";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+<div class="content-wrapper">
+
+    <!-- Content Header -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Sửa sản phẩm</h1>
+                </div>
+
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item">
+                            <a href="#">Home</a>
+                        </li>
+                        <li class="breadcrumb-item active">
+                            General Form
+                        </li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <!-- Card -->
+                    <div class="card card-primary">
+
+                        <div class="card-header">
+                            <h3 class="card-title">Sửa sản phẩm</h3>
+                        </div>
+
+                        <!-- Form start -->
+                        <form asp-action="Edit" method="post">
+
+                            <input type="hidden" asp-for="ProductId" />
+                            <input type="hidden" asp-for="CreatedDate" />
+                            <input type="hidden" asp-for="CreatedBy" />
+
+                            <div class="card-body">
+
+                                <div asp-validation-summary="ModelOnly"
+                                     class="text-danger">
+                                </div>
+
+                                <!-- Tiêu đề -->
+                                <div class="form-group">
+                                    <label asp-for="Title"
+                                           class="control-label">Tiêu đề</label>
+
+                                    <input asp-for="Title"
+                                           class="form-control" />
+
+                                    <span asp-validation-for="Title"
+                                          class="text-danger"></span>
+                                </div>
+
+                                <!-- Alias -->
+                                <div class="form-group">
+                                    <label asp-for="Alias"
+                                           class="control-label">Alias</label>
+
+                                    <input asp-for="Alias"
+                                           class="form-control" />
+
+                                    <span asp-validation-for="Alias"
+                                          class="text-danger"></span>
+                                </div>
+
+                                <!-- Danh mục -->
+                                <div class="form-group">
+                                    <label asp-for="CategoryProductId"
+                                           class="control-label">Danh mục</label>
+
+                                    <select asp-for="CategoryProductId"
+                                            class="form-control"
+                                            asp-items="ViewBag.CategoryProductId">
+                                    </select>
+
+                                    <span asp-validation-for="CategoryProductId"
+                                          class="text-danger"></span>
+                                </div>
+
+                                <!-- Ảnh -->
+                                <div class="form-group">
+                                    <label asp-for="Image"
+                                           class="control-label">Ảnh</label>
+
+                                    <div class="input-group mb-3">
+
+                                        <div class="input-group-prepend">
+                                            <button type="button"
+                                                    class="btn btn-success"
+                                                    onclick="openDialog()">
+                                                Choose a picture
+                                            </button>
+                                        </div>
+
+                                        <!-- /btn-group -->
+
+                                        <input type="text"
+                                               class="form-control"
+                                               id="file_input"
+                                               asp-for="Image"
+                                               aria-describedby="button-addon2" />
+                                    </div>
+
+                                    <span asp-validation-for="Image"
+                                          class="text-danger"></span>
+                                </div>
+
+                                <!-- Mô tả -->
+                                <div class="form-group">
+                                    <label asp-for="Description"
+                                           class="control-label">Mô tả</label>
+
+                                    <textarea asp-for="Description"
+                                              class="form-control"
+                                              rows="3"></textarea>
+
+                                    <span asp-validation-for="Description"
+                                          class="text-danger"></span>
+                                </div>
+
+                                <!-- Chi tiết -->
+                                <div class="form-group">
+                                    <label asp-for="Detail"
+                                           class="control-label">Chi tiết</label>
+
+                                    <textarea asp-for="Detail"
+                                              class="form-control"></textarea>
+
+                                    <span asp-validation-for="Detail"
+                                          class="text-danger"></span>
+                                </div>
+
+                                <!-- Giá -->
+                                <div class="form-group">
+                                    <label asp-for="Price"
+                                           class="control-label">Giá</label>
+
+                                    <input asp-for="Price"
+                                           class="form-control" />
+
+                                    <span asp-validation-for="Price"
+                                          class="text-danger"></span>
+                                </div>
+
+                                <!-- Giá giảm -->
+                                <div class="form-group">
+                                    <label asp-for="PriceSale"
+                                           class="control-label">Giá giảm</label>
+
+                                    <input asp-for="PriceSale"
+                                           class="form-control" />
+
+                                    <span asp-validation-for="PriceSale"
+                                          class="text-danger"></span>
+                                </div>
+
+                                <!-- Số lượng -->
+                                <div class="form-group">
+                                    <label asp-for="Quantity"
+                                           class="control-label">Số lượng</label>
+
+                                    <input asp-for="Quantity"
+                                           class="form-control" />
+
+                                    <span asp-validation-for="Quantity"
+                                          class="text-danger"></span>
+                                </div>
+
+                                <!-- Sao -->
+                                <div class="form-group">
+                                    <label asp-for="Star"
+                                           class="control-label">Sao</label>
+
+                                    <input asp-for="Star"
+                                           class="form-control" />
+
+                                    <span asp-validation-for="Star"
+                                          class="text-danger"></span>
+                                </div>
+
+                                <!-- SP mới -->
+                                <div class="form-group form-check">
+                                    <label class="form-check-label">
+                                        <input class="form-check-input"
+                                               asp-for="IsNew" />
+                                        SP mới
+                                    </label>
+                                </div>
+
+                                <!-- Bán chạy -->
+                                <div class="form-group form-check">
+                                    <label class="form-check-label">
+                                        <input class="form-check-input"
+                                               asp-for="IsBestSeller" />
+                                        Bán chạy
+                                    </label>
+                                </div>
+
+                                <!-- Hiển thị -->
+                                <div class="form-group form-check">
+                                    <label class="form-check-label">
+                                        <input class="form-check-input"
+                                               asp-for="IsActive" />
+                                        Hiển thị
+                                    </label>
+                                </div>
+
+                                <!-- Nút sửa -->
+                                <div class="form-group">
+                                    <input type="submit"
+                                           value="Sửa"
+                                           class="btn btn-primary" />
+
+                                    <a asp-action="Index"
+                                       class="btn btn-secondary">
+                                        Quay lại
+                                    </a>
+                                </div>
+
+                            </div>
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- SummerNote -->
+@{
+    var summerNote =
+        new Harmic.Areas.Admin.Models.SummerNote("#Detail");
+
+    <partial name="_SummerNote" model="summerNote" />
+}
+
+<!-- CSS elFinder -->
+@section Styles {
+
+    <link rel="stylesheet"
+          href="~/admin/lib/jqueryui/themes/base/jquery-ui.css" />
+
+    <link rel="stylesheet"
+          href="~/admin/lib/elfinder/css/elfinder.full.css" />
+
+    <link rel="stylesheet"
+          href="~/admin/lib/elfinder/css/theme.min.css" />
+}
+
+<!-- JavaScript -->
+@section Scripts {
+
+    <script src="~/admin/lib/elfinder/js/elfinder.min.js"></script>
+
+    <script>
+
+        window.openDialog = function () {
+
+            if (typeof $.fn.dialogelfinder !== "function") {
+                alert("Chưa tải được thư viện elFinder!");
+                return;
+            }
+
+            $('<div/>').dialogelfinder({
+
+                url: '/Admin/el-finder-file-system/connector',
+
+                baseUrl: '/admin/lib/elfinder/',
+
+                width: 840,
+
+                height: 450,
+
+                destroyOnClose: true,
+
+                title: 'Quản lý hình ảnh',
+
+                getFileCallback: function (file) {
+                    $('#file_input').val(file.url || file.path);
+                },
+
+                commandsOptions: {
+                    getfile: {
+                        multiple: false,
+                        folders: false
+                    }
+                }
+            });
+
+        };
+
+    </script>
+    
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
