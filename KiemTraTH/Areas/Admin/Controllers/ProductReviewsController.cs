@@ -14,7 +14,7 @@ public class ProductReviewsController : Controller
         _context = context;
     }
 
-    // Trang danh sách đánh giá sản phẩm
+    // Trang danh sách đánh giá sản phẩm (/Admin/ProductReviews và /Admin/ProductView)
     [HttpGet]
     public async Task<IActionResult> Index()
     {

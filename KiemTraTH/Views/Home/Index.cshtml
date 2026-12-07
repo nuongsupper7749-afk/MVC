@@ -1,20 +1,281 @@
 ﻿@{
-    ViewData["Title"] = "Trang chủ";
+    ViewData["Title"] = "Home";
+    var activeCategories = ViewBag.ProductCategories as List<KiemTraTH.Models.TbProductCategory> ?? new();
+    var productViews = ViewBag.ProductView as List<KiemTraTH.Models.TbProduct> ?? new();
 }
 
-<div class="container">
-    <div class="p-5 rounded-3 border bg-light text-center">
-        <h1 class="fw-bold mb-3">Harmic - Thực phẩm hữu cơ &amp; Nông sản sạch</h1>
-        <p class="lead text-muted mb-4">
-            Hệ thống quản lý Sản phẩm khuyến mãi &amp; Kiểm duyệt đánh giá khách hàng (ASP.NET Core MVC).
-        </p>
-        <div class="d-flex justify-content-center gap-3 flex-wrap">
-            <a href="/san-pham-khuyen-mai" class="btn btn-lg text-white fw-semibold" style="background-color: #bac34e; border-color: #bac34e;">
-                Xem sản phẩm khuyến mãi
-            </a>
-            <a asp-area="Admin" asp-controller="ProductReviews" asp-action="Index" class="btn btn-lg btn-dark">
-                Vào trang Quản trị đánh giá (Admin)
-            </a>
+<!-- Begin Slider Area -->
+<div class="slider-area">
+    <div class="swiper-container main-slider swiper-arrow with-bg_white">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide animation-style-01">
+                <div class="slide-inner bg-height" data-bg-image="/assets/images/slider/bg/1-1.jpg">
+                    <div class="parallax-img-wrap">
+                        <div class="chilly">
+                            <div class="scene fill">
+                                <div class="expand-width" data-depth="0.2">
+                                    <img src="~/assets/images/slider/inner-img/1-1-231x210.png" alt="Inner Image">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="avocado">
+                            <div class="scene fill">
+                                <div class="expand-width" data-depth="0.5">
+                                    <img src="~/assets/images/slider/inner-img/1-2-224x204.png" alt="Inner Image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container">
+                        <div class="parallax-with-content">
+                            <div class="slide-content">
+                                <span class="sub-title mb-3">Natural &amp; Organic</span>
+                                <h2 class="title mb-9">-40% Offer All <br> Products.</h2>
+                                <div class="button-wrap">
+                                    <a class="btn btn-custom-size lg-size btn-primary btn-white-hover rounded-0" href="/san-pham-khuyen-mai">Khuyến mãi ngay</a>
+                                </div>
+                            </div>
+                            <div class="parallax-img-wrap">
+                                <div class="tomatoes">
+                                    <div class="scene fill">
+                                        <div class="expand-width" data-depth="0.5">
+                                            <img src="~/assets/images/slider/inner-img/1-3-601x534.png" alt="Inner Image">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-slide animation-style-01">
+                <div class="slide-inner bg-height" data-bg-image="/assets/images/slider/bg/1-1.jpg">
+                    <div class="parallax-img-wrap">
+                        <div class="chilly">
+                            <div class="scene fill">
+                                <div class="expand-width" data-depth="0.2">
+                                    <img src="~/assets/images/slider/inner-img/1-1-231x210.png" alt="Inner Image">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="avocado">
+                            <div class="scene fill">
+                                <div class="expand-width" data-depth="0.5">
+                                    <img src="~/assets/images/slider/inner-img/1-2-224x204.png" alt="Inner Image">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="container">
+                        <div class="parallax-with-content">
+                            <div class="slide-content">
+                                <span class="sub-title mb-3">Natural &amp; Organic</span>
+                                <h2 class="title mb-9">-40% Offer All <br> Products.</h2>
+                                <div class="button-wrap">
+                                    <a class="btn btn-custom-size lg-size btn-primary btn-white-hover rounded-0" href="/san-pham-khuyen-mai">Khuyến mãi ngay</a>
+                                </div>
+                            </div>
+                            <div class="parallax-img-wrap">
+                                <div class="tomatoes">
+                                    <div class="scene fill">
+                                        <div class="expand-width" data-depth="0.5">
+                                            <img src="~/assets/images/slider/inner-img/2-1-601x426.png" alt="Inner Image">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="swiper-pagination with-bg d-md-none"></div>
+        <div class="swiper-button-next"></div>
+        <div class="swiper-button-prev"></div>
+    </div>
+</div>
+<!-- Slider Area End Here -->
+
+<!-- Begin Shipping Area -->
+<div class="shipping-area section-space-top-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-6">
+                <div class="shipping-item">
+                    <div class="shipping-img">
+                        <img src="~/assets/images/shipping/icon/plane.png" alt="Shipping Icon">
+                    </div>
+                    <div class="shipping-content">
+                        <h5 class="title">Free Shipping</h5>
+                        <p class="short-desc mb-0">Free Home Delivery Offer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 pt-6 pt-md-0">
+                <div class="shipping-item">
+                    <div class="shipping-img">
+                        <img src="~/assets/images/shipping/icon/earphones.png" alt="Shipping Icon">
+                    </div>
+                    <div class="shipping-content">
+                        <h5 class="title">Online Support</h5>
+                        <p class="short-desc mb-0">24/7 Online Support Provide</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 pt-6 pt-lg-0">
+                <div class="shipping-item">
+                    <div class="shipping-img">
+                        <img src="~/assets/images/shipping/icon/shield.png" alt="Shipping Icon">
+                    </div>
+                    <div class="shipping-content">
+                        <h5 class="title">Secure Payment</h5>
+                        <p class="short-desc mb-0">Fully Secure Payment System</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
+<!-- Shipping Area End Here -->
+
+<!-- Begin Product Area -->
+<div class="product-area section-space-y-axis-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <ul class="nav product-tab-nav pb-10" id="myTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <a class="active" id="all-items-tab" data-bs-toggle="tab" href="#all-items" role="tab" aria-controls="all-items" aria-selected="true">
+                            <div class="product-tab-icon">
+                                <img src="~/assets/images/product/icon/1.png" alt="All Items">
+                            </div>
+                            Tất cả sản phẩm
+                        </a>
+                    </li>
+
+                    @for (int i = 0; i < activeCategories.Count; i++)
+                    {
+                        var category = activeCategories[i];
+                        var iconIndex = (i % 4) + 2;
+                        var iconPath = string.IsNullOrWhiteSpace(category.Icon)
+                            ? $"~/assets/images/product/icon/{iconIndex}.png"
+                            : category.Icon;
+
+                        <li class="nav-item" role="presentation">
+                            <a id="category-@category.CategoryProductId-tab" data-bs-toggle="tab" href="#category-@category.CategoryProductId" role="tab" aria-controls="category-@category.CategoryProductId" aria-selected="false">
+                                <div class="product-tab-icon">
+                                    <img src="@Url.Content(iconPath)" alt="@category.Title">
+                                </div>
+                                @category.Title
+                            </a>
+                        </li>
+                    }
+                </ul>
+
+                <div class="tab-content" id="myTabContent">
+                    <!-- TẤT CẢ SẢN PHẨM -->
+                    <div class="tab-pane fade show active" id="all-items" role="tabpanel" aria-labelledby="all-items-tab">
+                        <div class="product-item-wrap row">
+                            @foreach (var item in productViews)
+                            {
+                                <div class="col-xl-3 col-lg-4 col-sm-6 pb-4">
+                                    <div class="product-item">
+                                        <div class="product-img img-zoom-effect">
+                                            <a href="/san-pham-khuyen-mai">
+                                                <img class="img-full" src="@item.Image" alt="@item.Title">
+                                            </a>
+                                            <div class="product-add-action">
+                                                <ul>
+                                                    <li><a href="/san-pham-khuyen-mai" title="Xem khuyến mãi"><i class="pe-7s-cart"></i></a></li>
+                                                    <li><a href="/danh-gia-san-pham/@item.ProductId" title="Viết đánh giá"><i class="pe-7s-comment"></i></a></li>
+                                                    <li><a href="/san-pham-khuyen-mai" title="Yêu thích"><i class="pe-7s-like"></i></a></li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                        <div class="product-content">
+                                            <a class="product-name" href="/san-pham-khuyen-mai">@item.Title</a>
+                                            <div class="price-box pb-1">
+                                                @if (item.PriceSale == null || item.PriceSale == 0)
+                                                {
+                                                    <span class="new-price text-danger">@item.Price?.ToString("N0") VNĐ</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="new-price text-danger">@item.PriceSale.Value.ToString("N0") VNĐ</span>
+                                                    <span class="old-price text-primary">@item.Price?.ToString("N0") VNĐ</span>
+                                                }
+                                            </div>
+                                            <div class="rating-box">
+                                                <ul>
+                                                    @for (int s = 0; s < (item.Star ?? 0); s++)
+                                                    {
+                                                        <li><i class="pe-7s-star"></i></li>
+                                                    }
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <!-- SẢN PHẨM THEO TỪNG CATEGORY -->
+                    @foreach (var category in activeCategories)
+                    {
+                        var categoryProducts = productViews
+                            .Where(p => p.CategoryProductId == category.CategoryProductId)
+                            .ToList();
+
+                        <div class="tab-pane fade" id="category-@category.CategoryProductId" role="tabpanel" aria-labelledby="category-@category.CategoryProductId-tab">
+                            <div class="product-item-wrap row">
+                                @foreach (var item in categoryProducts)
+                                {
+                                    <div class="col-xl-3 col-lg-4 col-sm-6 pb-4">
+                                        <div class="product-item">
+                                            <div class="product-img img-zoom-effect">
+                                                <a href="/san-pham-khuyen-mai">
+                                                    <img class="img-full" src="@item.Image" alt="@item.Title">
+                                                </a>
+                                                <div class="product-add-action">
+                                                    <ul>
+                                                        <li><a href="/san-pham-khuyen-mai" title="Xem khuyến mãi"><i class="pe-7s-cart"></i></a></li>
+                                                        <li><a href="/danh-gia-san-pham/@item.ProductId" title="Viết đánh giá"><i class="pe-7s-comment"></i></a></li>
+                                                        <li><a href="/san-pham-khuyen-mai" title="Yêu thích"><i class="pe-7s-like"></i></a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="product-content">
+                                                <a class="product-name" href="/san-pham-khuyen-mai">@item.Title</a>
+                                                <div class="price-box pb-1">
+                                                    @if (item.PriceSale == null || item.PriceSale == 0)
+                                                    {
+                                                        <span class="new-price text-danger">@item.Price?.ToString("N0") VNĐ</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="new-price text-danger">@item.PriceSale.Value.ToString("N0") VNĐ</span>
+                                                        <span class="old-price text-primary">@item.Price?.ToString("N0") VNĐ</span>
+                                                    }
+                                                </div>
+                                                <div class="rating-box">
+                                                    <ul>
+                                                        @for (int s = 0; s < (item.Star ?? 0); s++)
+                                                        {
+                                                            <li><i class="pe-7s-star"></i></li>
+                                                        }
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Product Area End Here -->

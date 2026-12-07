@@ -27,6 +27,12 @@ app.UseAuthorization();
 app.MapStaticAssets();
 
 app.MapControllerRoute(
+    name: "admin_product_view",
+    pattern: "Admin/ProductView/{action=Index}/{id?}",
+    defaults: new { area = "Admin", controller = "ProductReviews" })
+    .WithStaticAssets();
+
+app.MapControllerRoute(
     name: "areas",
     pattern: "{area:exists}/{controller=ProductReviews}/{action=Index}/{id?}")
     .WithStaticAssets();
