@@ -1,0 +1,144 @@
+@model IEnumerable<KiemTraTH.Models.TbProductReview>
+@{
+    ViewData["Title"] = "Quản lý đánh giá sản phẩm";
+    int stt = 0;
+}
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1>Quản lý đánh giá sản phẩm</h1>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item"><a href="/san-pham-khuyen-mai">Harmic</a></li>
+                    <li class="breadcrumb-item active">Quản lý đánh giá</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        @if (TempData["AdminMessage"] is string adminMessage)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="fas fa-check-circle mr-1"></i> @adminMessage
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+        }
+
+        <div class="card">
+            <div class="card-body table-responsive p-0">
+                <table class="table table-hover table-bordered align-middle mb-0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th style="width: 60px;" class="text-center">STT</th>
+                            <th>Sản phẩm</th>
+                            <th>Người gửi</th>
+                            <th style="width: 90px;" class="text-center">Số sao</th>
+                            <th>Nội dung</th>
+                            <th style="width: 150px;">Ngày gửi</th>
+                            <th style="width: 110px;" class="text-center">Trạng thái</th>
+                            <th style="width: 150px;" class="text-center">Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="8" class="text-center text-muted py-4">
+                                    Chưa có đánh giá sản phẩm nào.
+                                </td>
+                            </tr>
+                        }
+                        else
+                        {
+                            foreach (var item in Model)
+                            {
+                                stt++;
+                                <tr>
+                                    <td class="text-center">@stt</td>
+                                    <td>
+                                        @(item.Product?.Title ?? $"Sản phẩm #{item.ProductId}")
+                                        @if (item.Product != null)
+                                        {
+                                            <div class="small text-muted">
+                                                Sao SP hiện tại: <strong>@(item.Product.Star ?? 0)</strong> <i class="fas fa-star text-warning"></i>
+                                            </div>
+                                        }
+                                    </td>
+                                    <td>
+                                        <div class="font-weight-bold">@item.Name</div>
+                                        @if (!string.IsNullOrWhiteSpace(item.Email))
+                                        {
+                                            <div class="small text-muted">@item.Email</div>
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(item.Phone))
+                                        {
+                                            <div class="small text-muted">@item.Phone</div>
+                                        }
+                                    </td>
+                                    <td class="text-center font-weight-bold">
+                                        @(item.Star ?? 0) <i class="fas fa-star text-warning"></i>
+                                    </td>
+                                    <td>@item.Detail</td>
+                                    <td>@(item.CreatedDate?.ToString("dd/MM/yyyy HH:mm") ?? "-")</td>
+                                    <td class="text-center">
+                                        @if (item.IsActive)
+                                        {
+                                            <span class="badge badge-success">Đã duyệt</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-warning">Chờ duyệt</span>
+                                        }
+                                    </td>
+                                    <td class="text-center text-nowrap">
+                                        <form asp-area="Admin"
+                                              asp-controller="ProductReviews"
+                                              asp-action="ToggleActive"
+                                              asp-route-id="@item.ProductReviewId"
+                                              method="post"
+                                              class="d-inline">
+                                            @Html.AntiForgeryToken()
+                                            @if (item.IsActive)
+                                            {
+                                                <button type="submit" class="btn btn-sm btn-secondary" title="Ẩn đánh giá">
+                                                    Ẩn
+                                                </button>
+                                            }
+                                            else
+                                            {
+                                                <button type="submit" class="btn btn-sm btn-success" title="Duyệt đánh giá">
+                                                    Duyệt
+                                                </button>
+                                            }
+                                        </form>
+
+                                        <form asp-area="Admin"
+                                              asp-controller="ProductReviews"
+                                              asp-action="Delete"
+                                              asp-route-id="@item.ProductReviewId"
+                                              method="post"
+                                              class="d-inline"
+                                              onsubmit="return confirm('Bạn có chắc chắn muốn xóa đánh giá này không?');">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-danger" title="Xóa đánh giá">
+                                                Xóa
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</section>

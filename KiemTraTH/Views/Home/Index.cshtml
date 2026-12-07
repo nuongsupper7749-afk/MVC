@@ -1,0 +1,20 @@
+﻿@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+<div class="container">
+    <div class="p-5 rounded-3 border bg-light text-center">
+        <h1 class="fw-bold mb-3">Harmic - Thực phẩm hữu cơ &amp; Nông sản sạch</h1>
+        <p class="lead text-muted mb-4">
+            Hệ thống quản lý Sản phẩm khuyến mãi &amp; Kiểm duyệt đánh giá khách hàng (ASP.NET Core MVC).
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="/san-pham-khuyen-mai" class="btn btn-lg text-white fw-semibold" style="background-color: #bac34e; border-color: #bac34e;">
+                Xem sản phẩm khuyến mãi
+            </a>
+            <a asp-area="Admin" asp-controller="ProductReviews" asp-action="Index" class="btn btn-lg btn-dark">
+                Vào trang Quản trị đánh giá (Admin)
+            </a>
+        </div>
+    </div>
+</div>

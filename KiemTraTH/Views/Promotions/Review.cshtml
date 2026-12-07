@@ -1,0 +1,69 @@
+@model KiemTraTH.Models.ViewModels.ProductReviewCreateViewModel
+@{
+    ViewData["Title"] = "Đánh giá sản phẩm";
+}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow-sm border">
+                <div class="card-body p-4">
+                    <h2 class="fw-bold mb-4">Đánh giá sản phẩm: @Model.ProductTitle</h2>
+
+                    <form asp-controller="Promotions" asp-action="Review" asp-route-productId="@Model.ProductId" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="ProductId" />
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-semibold"></label>
+                            <input asp-for="Name" class="form-control" maxlength="50" placeholder="Nhập họ và tên của bạn" />
+                            <span asp-validation-for="Name" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label fw-semibold"></label>
+                                <input asp-for="Email" type="email" class="form-control" maxlength="50" placeholder="example@gmail.com" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6">
+                                <label asp-for="Phone" class="form-label fw-semibold"></label>
+                                <input asp-for="Phone" class="form-control" maxlength="50" placeholder="09xxxxxxxx" />
+                                <span asp-validation-for="Phone" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Star" class="form-label fw-semibold"></label>
+                            <select asp-for="Star" class="form-select">
+                                <option value="5">5 sao - Rất hài lòng</option>
+                                <option value="4">4 sao - Hài lòng</option>
+                                <option value="3">3 sao - Bình thường</option>
+                                <option value="2">2 sao - Chưa hài lòng</option>
+                                <option value="1">1 sao - Rất tệ</option>
+                            </select>
+                            <span asp-validation-for="Star" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label asp-for="Detail" class="form-label fw-semibold"></label>
+                            <textarea asp-for="Detail" class="form-control" rows="4" maxlength="200" placeholder="Chia sẻ cảm nhận của bạn về sản phẩm (tối đa 200 ký tự)..."></textarea>
+                            <span asp-validation-for="Detail" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <button type="submit" class="btn btn-success px-4">Gửi đánh giá</button>
+                            <a href="/san-pham-khuyen-mai" class="btn btn-dark px-4">Quay lại</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
